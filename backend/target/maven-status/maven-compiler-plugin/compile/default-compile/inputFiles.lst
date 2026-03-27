@@ -1,0 +1,16 @@
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\config\SecurityConfig.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\controller\ResourceController.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\domain\Resource.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\domain\ResourceStatus.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\domain\ResourceType.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\dto\ResourceRequest.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\dto\ResourceResponse.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\dto\ResourceStatusUpdateRequest.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\repository\ResourceRepository.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\service\ResourceService.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\facilities\service\ResourceServiceImpl.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\shared\ApiError.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\shared\BadRequestException.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\shared\GlobalExceptionHandler.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\shared\NotFoundException.java
+D:\PAF Project\backend\src\main\java\com\paf\smartcampus\SmartCampusApplication.java
