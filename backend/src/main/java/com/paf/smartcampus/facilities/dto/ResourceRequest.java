@@ -10,31 +10,19 @@ import jakarta.validation.constraints.Size;
 import java.time.LocalTime;
 
 public record ResourceRequest(
-        @NotBlank(message = "name is required")
-        @Size(max = 120, message = "name must be <= 120 characters")
-        String name,
+        @NotBlank(message = "name is required") @Size(max = 120, message = "name must be <= 120 characters") String name,
 
-        @NotNull(message = "type is required")
-        ResourceType type,
+        @NotNull(message = "type is required") ResourceType type,
 
-        @NotNull(message = "capacity is required")
-        @Min(value = 0, message = "capacity must be >= 0")
-        Integer capacity,
+        @NotNull(message = "capacity is required") @Min(value = 0, message = "capacity must be >= 0") Integer capacity,
 
-        @NotBlank(message = "location is required")
-        @Size(max = 180, message = "location must be <= 180 characters")
-        String location,
+        @NotBlank(message = "location is required") @Size(max = 180, message = "location must be <= 180 characters") String location,
 
-        @NotNull(message = "availabilityStart is required")
-        LocalTime availabilityStart,
+        @NotNull(message = "availabilityStart is required") LocalTime availabilityStart,
 
-        @NotNull(message = "availabilityEnd is required")
-        LocalTime availabilityEnd,
+        @NotNull(message = "availabilityEnd is required") LocalTime availabilityEnd,
 
-        @NotNull(message = "status is required")
-        ResourceStatus status,
+        @NotNull(message = "status is required") ResourceStatus status,
 
-        @Size(max = 500, message = "description must be <= 500 characters")
-        String description
-) {
+        @Size(max = 500, message = "description must be <= 500 characters") String description) {
 }

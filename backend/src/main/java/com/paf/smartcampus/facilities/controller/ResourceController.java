@@ -46,8 +46,7 @@ public class ResourceController {
             @RequestParam(required = false) String location,
             @RequestParam(required = false) ResourceStatus status,
             @RequestParam(defaultValue = "0") @Min(value = 0, message = "page must be >= 0") int page,
-            @RequestParam(defaultValue = "10") @Min(value = 1, message = "size must be >= 1") int size
-    ) {
+            @RequestParam(defaultValue = "10") @Min(value = 1, message = "size must be >= 1") int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by("name").ascending());
         return resourceService.findAll(type, minCapacity, location, status, pageable);
     }
@@ -73,7 +72,8 @@ public class ResourceController {
 
     @PatchMapping("/{id}/status")
     @PreAuthorize("hasRole('ADMIN')")
-    public ResourceResponse updateStatus(@PathVariable Long id, @Valid @RequestBody ResourceStatusUpdateRequest request) {
+    public ResourceResponse updateStatus(@PathVariable Long id,
+            @Valid @RequestBody ResourceStatusUpdateRequest request) {
         return resourceService.updateStatus(id, request.status());
     }
 

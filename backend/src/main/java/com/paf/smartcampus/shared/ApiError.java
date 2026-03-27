@@ -9,6 +9,5 @@ public record ApiError(
         String error,
         String message,
         String path,
-        List<String> details
-) {
+        List<String> details) {
 }

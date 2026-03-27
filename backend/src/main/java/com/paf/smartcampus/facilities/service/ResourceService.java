@@ -17,7 +17,8 @@ public interface ResourceService {
 
     ResourceResponse getById(Long id);
 
-    Page<ResourceResponse> findAll(ResourceType type, Integer minCapacity, String location, ResourceStatus status, Pageable pageable);
+    Page<ResourceResponse> findAll(ResourceType type, Integer minCapacity, String location, ResourceStatus status,
+            Pageable pageable);
 
     void delete(Long id);
 }

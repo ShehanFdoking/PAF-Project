@@ -43,13 +43,12 @@ class ResourceControllerIntegrationTest {
                 LocalTime.of(8, 0),
                 LocalTime.of(18, 0),
                 ResourceStatus.ACTIVE,
-                "Computer laboratory"
-        );
+                "Computer laboratory");
 
         String createBody = mockMvc.perform(post("/api/v1/resources")
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.name").value("Lab A1"))
                 .andReturn()
@@ -59,10 +58,10 @@ class ResourceControllerIntegrationTest {
         Long resourceId = objectMapper.readTree(createBody).get("id").asLong();
 
         mockMvc.perform(get("/api/v1/resources")
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("user", "user123"))
-                        .param("type", "LAB")
-                        .param("minCapacity", "40")
-                        .param("location", "block a"))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("user", "user123"))
+                .param("type", "LAB")
+                .param("minCapacity", "40")
+                .param("location", "block a"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.content[0].id").value(resourceId));
 
@@ -74,26 +73,25 @@ class ResourceControllerIntegrationTest {
                 LocalTime.of(8, 30),
                 LocalTime.of(19, 0),
                 ResourceStatus.ACTIVE,
-                "Upgraded computers"
-        );
+                "Upgraded computers");
 
         mockMvc.perform(put("/api/v1/resources/{id}", resourceId)
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(update)))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(update)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Lab A1 Updated"));
 
         ResourceStatusUpdateRequest statusUpdate = new ResourceStatusUpdateRequest(ResourceStatus.OUT_OF_SERVICE);
         mockMvc.perform(patch("/api/v1/resources/{id}/status", resourceId)
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(statusUpdate)))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(statusUpdate)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("OUT_OF_SERVICE"));
 
         mockMvc.perform(delete("/api/v1/resources/{id}", resourceId)
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123")))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123")))
                 .andExpect(status().isNoContent());
     }
 
@@ -107,13 +105,12 @@ class ResourceControllerIntegrationTest {
                 LocalTime.of(8, 0),
                 LocalTime.of(17, 0),
                 ResourceStatus.ACTIVE,
-                null
-        );
+                null);
 
         mockMvc.perform(post("/api/v1/resources")
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("user", "user123"))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(request)))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("user", "user123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request)))
                 .andExpect(status().isForbidden());
     }
 
@@ -127,13 +124,12 @@ class ResourceControllerIntegrationTest {
                 LocalTime.of(12, 0),
                 LocalTime.of(10, 0),
                 ResourceStatus.ACTIVE,
-                "Camera"
-        );
+                "Camera");
 
         mockMvc.perform(post("/api/v1/resources")
-                        .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(invalidRequest)))
+                .with(SecurityMockMvcRequestPostProcessors.httpBasic("admin", "admin123"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(invalidRequest)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.message").value("availabilityStart must be earlier than availabilityEnd"));
     }

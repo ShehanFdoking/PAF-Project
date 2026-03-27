@@ -64,7 +64,8 @@ public class ResourceServiceImpl implements ResourceService {
 
     @Transactional(readOnly = true)
     @Override
-    public Page<ResourceResponse> findAll(ResourceType type, Integer minCapacity, String location, ResourceStatus status, Pageable pageable) {
+    public Page<ResourceResponse> findAll(ResourceType type, Integer minCapacity, String location,
+            ResourceStatus status, Pageable pageable) {
         Specification<Resource> spec = (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();
 

@@ -31,7 +31,7 @@ mvn test
 
 ### Default Users (Basic Auth for Member 1 module)
 
-- `user` / `user123`  -> `ROLE_USER`
+- `user` / `user123` -> `ROLE_USER`
 - `admin` / `admin123` -> `ROLE_ADMIN`, `ROLE_USER`
 
 ### Member 1 Endpoints
@@ -42,4 +42,3 @@ mvn test
 - `PUT /api/v1/resources/{id}`
 - `PATCH /api/v1/resources/{id}/status`
 - `DELETE /api/v1/resources/{id}`
-

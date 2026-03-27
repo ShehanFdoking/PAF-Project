@@ -18,8 +18,7 @@ public record ResourceResponse(
         ResourceStatus status,
         String description,
         LocalDateTime createdAt,
-        LocalDateTime updatedAt
-) {
+        LocalDateTime updatedAt) {
     public static ResourceResponse from(Resource resource) {
         return new ResourceResponse(
                 resource.getId(),
@@ -32,7 +31,6 @@ public record ResourceResponse(
                 resource.getStatus(),
                 resource.getDescription(),
                 resource.getCreatedAt(),
-                resource.getUpdatedAt()
-        );
+                resource.getUpdatedAt());
     }
 }
